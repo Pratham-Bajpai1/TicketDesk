@@ -1,10 +1,8 @@
 name: TicketDesk Production CI/CD Pipeline
 
 on:
-  push:
-    branches:
-      - main
-      - master
+  # Manual trigger only while AWS infrastructure is paused/torn down to avoid false red CI runs on main.
+  workflow_dispatch:
 
 permissions:
   contents: read
