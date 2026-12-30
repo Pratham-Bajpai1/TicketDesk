@@ -7,7 +7,6 @@ on:
       - master
 
 permissions:
-  id-token: write  # Required for AWS OIDC authentication
   contents: read
 
 jobs:
@@ -44,6 +43,9 @@ jobs:
     name: 🚀 2. Docker ECR Push & ECS Deployment (OIDC)
     needs: test-and-scan
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write  # Required for AWS OIDC authentication
+      contents: read
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4

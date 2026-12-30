@@ -4,22 +4,38 @@ __pycache__/
 *$py.class
 .venv/
 venv/
+env/
+ENV/
 .pytest_cache/
 .mypy_cache/
+.ruff_cache/
 
 # Local databases & environment files
 ticketdesk.db
+test_ticketdesk.db
+*.sqlite
+*.sqlite3
 .env
+.env.*
+!.env.example
 *.log
 
 # Terraform state & provider binaries (recursively ignore all .terraform folders)
+.terraform/
 **/.terraform/
 *.tfstate
-*.tfstate.backup
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
 **/lambda_thumbnail.zip
 **/lambda_build/
 
 # IDE & OS noise
 .DS_Store
+Thumbs.db
 .vscode/
 .idea/
